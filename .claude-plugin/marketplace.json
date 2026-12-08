@@ -1,0 +1,15 @@
+{
+  "name": "luis-plugins",
+  "description": "Claude Code plugins by LuisMuz: tools for turning books into study courses.",
+  "owner": {
+    "name": "LuisMuz",
+    "url": "https://github.com/LuisMuz"
+  },
+  "plugins": [
+    {
+      "name": "syllabus-lock",
+      "source": "./",
+      "description": "Turns a technical book PDF you own into a stateful study web app, built in reviewed stages."
+    }
+  ]
+}

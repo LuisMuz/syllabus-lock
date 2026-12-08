@@ -1,0 +1,7 @@
+# OS and editor files
+.DS_Store
+
+# Never ship book PDFs or tool caches
+*.pdf
+__pycache__/
+.ruff_cache/

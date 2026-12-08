@@ -1,0 +1,14 @@
+{
+  "name": "syllabus-lock",
+  "displayName": "Syllabus Lock",
+  "description": "Turns a technical book PDF you own into a stateful study web app: modules per chapter in original words, glossary, search, quizzes, spaced-repetition flashcards, exercises, verified resources and progress tracking, built in reviewed stages.",
+  "version": "1.0.0",
+  "author": {
+    "name": "LuisMuz",
+    "url": "https://github.com/LuisMuz"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/LuisMuz/syllabus-lock",
+  "repository": "https://github.com/LuisMuz/syllabus-lock",
+  "keywords": ["learning", "study", "books", "course", "spaced-repetition", "quiz", "pdf"]
+}
