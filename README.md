@@ -9,6 +9,14 @@ The plugin provides one skill, `book-to-course`. It runs the build in stages acr
 ledger in the project, so any session can pick up where the last one stopped. It stops twice for you: to approve the
 chapter-to-module plan before anything is built, and (if you choose) to review the first finished chapter.
 
+## Screenshots
+
+From [ddia](https://github.com/LuisMuz/ddia), a course built with this plugin.
+
+![Course map: chapters as routes, finished sections filled in](assets/chart.png)
+
+![Lesson page: explanation, book pages to read, note and terms](assets/reader.png)
+
 ## Install
 
 From Claude Code:
@@ -25,18 +33,36 @@ claude plugin marketplace add LuisMuz/syllabus-lock
 claude plugin install syllabus-lock@luis-plugins
 ```
 
-## Use
+## Usage
 
-Start Claude Code in an empty folder for the new course and pass the path to your book:
+1. **Start a project.** Make an empty folder for the course, open Claude Code in it, and pass your book:
 
-```text
-/syllabus-lock:book-to-course ./book.pdf
-```
+   ```text
+   /syllabus-lock:book-to-course ./book.pdf
+   ```
 
-The skill checks the PDF (text layer, edition, bookmarks), extracts each chapter locally, and shows you the proposed
-chapter → module → section map with page ranges, build units and a few choices (license, review stop). Nothing is
-built until you approve it. In later sessions, run `/syllabus-lock:book-to-course` with no argument inside the same
-folder to resume from the ledger.
+2. **Approve the plan.** The skill checks the PDF (text layer, edition, bookmarks), extracts each chapter into
+   `source/`, and shows the chapter → module → section map with page ranges, the build units and a few choices
+   (license, whether to stop for a review). Ask for changes until it looks right. Nothing is built before you approve.
+3. **Let it build.** It builds the app against the first chapter, then adds one chapter per unit, then the review,
+   practice and accessibility work. It commits after every step and moves to the next unit without waiting.
+4. **Review the first chapter** (if you chose the stop). Your notes on tone, depth and quiz difficulty become the
+   style guide for every later chapter.
+5. **Resume any time.** When a session ends, open Claude Code in the same folder and run the skill with no argument.
+   It reads the ledger in `docs/build/` and continues where it stopped:
+
+   ```text
+   /syllabus-lock:book-to-course
+   ```
+
+6. **Study.** Once the first chapter is done, the app runs locally:
+
+   ```bash
+   make setup
+   make dev    # open http://localhost:5173
+   ```
+
+Progress so far is always in `docs/build/STATE.md`.
 
 **What gets built:** a FastAPI + SQLite (FTS5) backend and a Vite + React + TypeScript frontend, with content kept as
 validated JSON and Markdown files apart from your learner data. See `skills/book-to-course/architecture.md`.
